@@ -43,17 +43,46 @@ initializeDataSource().catch((err) => {
   console.warn(err.message);
 });
 
+function normalizeSkill(value) {
+  return String(value || '').trim();
+}
+
+function normalizeKey(value) {
+  return normalizeSkill(value).toLowerCase();
+}
+
+function uniqueSkills(skills) {
+  return Array.from(new Set((skills || []).map(normalizeSkill).filter(Boolean)));
+}
+
 app.post('/analyze', async (req, res) => {
   const { userSkills, careerSkills } = req.body;
-  const matched = userSkills.filter(skill => careerSkills.includes(skill));
-  const missing = careerSkills.filter(skill => !userSkills.includes(skill));
-  const score = Math.round((matched.length / careerSkills.length) * 100);
+  const userSkillsClean = uniqueSkills(userSkills);
+  const careerSkillsClean = uniqueSkills(careerSkills);
+
+  const careerByKey = new Map();
+  careerSkillsClean.forEach((skill) => {
+    const key = normalizeKey(skill);
+    if (!key) return;
+    if (!careerByKey.has(key)) careerByKey.set(key, skill);
+  });
+
+  const userKeySet = new Set(userSkillsClean.map(normalizeKey).filter(Boolean));
+
+  const matched = [];
+  const missing = [];
+  careerByKey.forEach((label, key) => {
+    if (userKeySet.has(key)) matched.push(label);
+    else missing.push(label);
+  });
+
+  const score = careerByKey.size ? Math.round((matched.length / careerByKey.size) * 100) : 0;
   if (useFallbackData) {
-    const analysis = { _id: randomUUID(), userSkills, careerSkills, matched, missing, score };
+    const analysis = { _id: randomUUID(), userSkills: userSkillsClean, careerSkills: careerSkillsClean, matched, missing, score };
     fallbackAnalyses.push(analysis);
     return res.json({ matched, missing, score, analysisId: analysis._id });
   }
-  const analysis = await SkillAnalysis.create({ userSkills, careerSkills, matched, missing, score });
+  const analysis = await SkillAnalysis.create({ userSkills: userSkillsClean, careerSkills: careerSkillsClean, matched, missing, score });
   res.json({ matched, missing, score, analysisId: analysis._id });
 });
 

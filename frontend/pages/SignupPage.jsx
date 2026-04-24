@@ -40,7 +40,7 @@ export default function SignupPage() {
       subtitle="Set your profile once and get personalized recommendations."
       sideTitle="Build a learning strategy that fits you"
       sideText="From targeted skill analysis to practical assignments, everything starts with your profile."
-      footer={<span>Already have an account? <Link className="font-semibold text-teal-700" to="/login">Login</Link></span>}
+      footer={<span>Already have an account? <Link className="font-semibold text-cyan-300" to="/login">Login</Link></span>}
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
@@ -102,7 +102,7 @@ export default function SignupPage() {
                   className={`rounded-xl border px-3 py-2 text-sm font-semibold transition ${
                     active
                       ? 'border-teal-200 bg-teal-50 text-teal-800'
-                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                      : 'border-white/10 bg-slate-950/25 text-slate-200 hover:bg-slate-950/40'
                   }`}
                 >
                   {interest}
@@ -112,7 +112,7 @@ export default function SignupPage() {
           </div>
         </div>
 
-        {error ? <p className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</p> : null}
+        {error ? <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-sm text-rose-200">{error}</p> : null}
 
         <button className="btn-primary w-full" type="submit">Create Account</button>
       </form>

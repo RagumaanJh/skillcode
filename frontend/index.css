@@ -5,16 +5,16 @@
 @tailwind utilities;
 
 :root {
-  --ink-900: #111827;
-  --ink-700: #334155;
-  --ink-500: #64748b;
-  --line: #dbe3ef;
-  --brand: #0f766e;
-  --brand-dark: #115e59;
-  --brand-soft: #dff7f4;
-  --card: #ffffff;
-  --bg-1: #f5f9ff;
-  --bg-2: #eef4ff;
+  --ink-900: #e2e8f0;
+  --ink-700: #cbd5e1;
+  --ink-500: #94a3b8;
+  --line: rgba(255, 255, 255, 0.12);
+  --brand: #22d3ee;
+  --brand-dark: #0ea5e9;
+  --brand-soft: rgba(34, 211, 238, 0.12);
+  --card: rgba(2, 6, 23, 0.55);
+  --bg-1: #050b2e;
+  --bg-2: #070f2f;
 }
 
 * {
@@ -27,8 +27,9 @@ body {
   font-family: 'Manrope', 'Segoe UI', sans-serif;
   color: var(--ink-900);
   background:
-    radial-gradient(1200px 700px at 100% -20%, #d9f8f2 0%, transparent 60%),
-    radial-gradient(1200px 700px at -10% -20%, #dce8ff 0%, transparent 50%),
+    radial-gradient(1200px 700px at 100% -20%, rgba(99, 102, 241, 0.45) 0%, transparent 60%),
+    radial-gradient(900px 520px at -10% -10%, rgba(34, 211, 238, 0.35) 0%, transparent 55%),
+    radial-gradient(1200px 700px at 70% 120%, rgba(20, 184, 166, 0.22) 0%, transparent 55%),
     linear-gradient(180deg, var(--bg-1), var(--bg-2));
 }
 
@@ -38,7 +39,7 @@ body {
 
 @layer components {
   .card {
-    @apply rounded-2xl border border-slate-200/70 bg-white/90 shadow-sm backdrop-blur;
+    @apply rounded-2xl border border-white/10 bg-slate-950/35 text-slate-100 shadow-xl shadow-black/35 backdrop-blur;
   }
 
   .card-hover {
@@ -50,11 +51,11 @@ body {
   }
 
   .field-label {
-    @apply mb-1.5 block text-sm font-semibold text-slate-700;
+    @apply mb-1.5 block text-sm font-semibold text-slate-200;
   }
 
   .field-input {
-    @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-200;
+    @apply w-full rounded-xl border border-white/10 bg-slate-950/30 px-3.5 py-2.5 text-sm text-slate-100 outline-none transition placeholder:text-slate-500 focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20;
   }
 
   .field-select {
@@ -66,22 +67,22 @@ body {
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-300;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 via-sky-500 to-cyan-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 transition hover:from-indigo-400 hover:via-sky-400 hover:to-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-300 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-950/25 transition hover:from-slate-800 hover:via-indigo-900 hover:to-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-300/70 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .chip {
-    @apply rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-600;
+    @apply rounded-full border border-white/10 bg-slate-950/30 px-3 py-1 text-xs font-semibold text-slate-200;
   }
 
   .chip-active {
-    @apply border-teal-200 bg-teal-50 text-teal-800;
+    @apply border-transparent bg-gradient-to-r from-indigo-500 to-cyan-500 text-white;
   }
 
   .muted {
-    @apply text-sm text-slate-500;
+    @apply text-sm text-slate-300;
   }
 }

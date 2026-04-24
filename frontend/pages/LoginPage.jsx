@@ -29,7 +29,7 @@ export default function LoginPage() {
       subtitle="Sign in to continue your learning and career journey."
       sideTitle="Launch your next growth sprint"
       sideText="Track progress, close skill gaps, and build a roadmap with confidence."
-      footer={<span>New here? <Link className="font-semibold text-teal-700" to="/signup">Create account</Link></span>}
+      footer={<span>New here? <Link className="font-semibold text-cyan-300" to="/signup">Create account</Link></span>}
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         <label>
@@ -54,7 +54,7 @@ export default function LoginPage() {
             placeholder="Enter your password"
           />
         </label>
-        {error ? <p className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</p> : null}
+        {error ? <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-sm text-rose-200">{error}</p> : null}
         <button className="btn-primary w-full" type="submit">Sign In</button>
       </form>
     </AuthLayout>

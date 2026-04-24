@@ -44,7 +44,7 @@ export default function AssignmentPage() {
     >
       {!course ? (
         <div className="card p-6">
-          <p className="text-sm text-slate-600">Loading assignment data...</p>
+          <p className="text-sm text-slate-300">Loading assignment data...</p>
         </div>
       ) : (
         <div className="card p-5">
@@ -76,7 +76,7 @@ export default function AssignmentPage() {
             <div className="flex flex-wrap items-center gap-3">
               <button onClick={handleSubmit} className="btn-primary">Submit Assignment</button>
               {result ? (
-                <p className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-700">
+                <p className="rounded-xl border border-white/10 bg-slate-950/25 px-3 py-2 text-sm font-semibold text-slate-200">
                   Score: {result.score} | Status: {result.completed ? 'Completed' : 'Pending'}
                 </p>
               ) : null}

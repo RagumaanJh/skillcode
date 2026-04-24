@@ -36,23 +36,26 @@ const serviceRoutes = {
 
 async function proxyRequest(req, res, targetUrl) {
   try {
-    const serviceKey = req.path.split('/')[2];
-    const forwardPath = req.originalUrl.replace(new RegExp(`^/api/${serviceKey}`), '') || '/';
-    const url = new URL(forwardPath, targetUrl);
+    const forwardUrl = new URL(req.url || '/', targetUrl);
+
     const forwardHeaders = { ...req.headers };
     delete forwardHeaders['content-length'];
     delete forwardHeaders['host'];
+    delete forwardHeaders['connection'];
+
+    const hasBody = !['GET', 'HEAD'].includes(req.method) && req.body !== undefined && req.body !== null && Object.keys(req.body).length > 0;
     const init = {
       method: req.method,
-      headers: { ...forwardHeaders, host: new URL(targetUrl).host },
-      body: ['GET', 'HEAD'].includes(req.method) ? undefined : JSON.stringify(req.body),
+      headers: forwardHeaders,
+      body: hasBody ? JSON.stringify(req.body) : undefined,
     };
 
-    const response = await fetch(url.href, init);
-    const data = await response.text();
-    res.status(response.status).send(data);
+    const response = await fetch(forwardUrl, init);
+    const contentType = response.headers.get('content-type');
+    if (contentType) res.setHeader('content-type', contentType);
+    res.status(response.status).send(await response.text());
   } catch (err) {
-    res.status(500).json({ message: 'Gateway proxy error', error: err.message });
+    res.status(500).json({ message: 'Gateway proxy error', error: err.message, cause: err.cause?.message });
   }
 }
 

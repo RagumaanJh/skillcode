@@ -83,7 +83,7 @@ export default function ProfilePage() {
                   className={`rounded-xl border px-3 py-2 text-sm font-semibold transition ${
                     active
                       ? 'border-teal-200 bg-teal-50 text-teal-800'
-                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                      : 'border-white/10 bg-slate-950/25 text-slate-200 hover:bg-slate-950/40'
                   }`}
                 >
                   {interest}
@@ -93,7 +93,7 @@ export default function ProfilePage() {
           </div>
         </div>
 
-        {message ? <p className="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700">{message}</p> : null}
+        {message ? <p className="mt-4 rounded-xl border border-white/10 bg-slate-950/25 px-3 py-2 text-sm text-slate-200">{message}</p> : null}
 
         <div className="mt-5 flex justify-end">
           <button className="btn-primary" type="submit">Save Profile</button>
